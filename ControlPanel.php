@@ -171,7 +171,7 @@ class ControlPanel implements TheServiceContainer, ArrayAccess
         // hand back the results of the functions, which allows functions to be
         // used as resolvers for more fine-tuned resolution of these objects.
         if ($concrete instanceof Closure) {
-            $this->build_stack[] = spl_object_hash($concrete);
+            $this->build_stack[] = spl_object_id($concrete);
 
             try {
                 return $concrete($this, $this->getLastParameterOverride());
